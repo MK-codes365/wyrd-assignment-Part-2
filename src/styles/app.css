@@ -361,24 +361,27 @@ h1 {
   border-top: 1px solid var(--border);
 }
 
-.ds-textarea,
-.ds-select {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-input);
-  color: var(--text);
-  font: 500 13.5px/1.45 var(--sans);
-  resize: vertical;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+.call-progress-section {
+  margin-top: var(--sp-4);
 }
 
-.ds-textarea:focus,
-.ds-select:focus {
-  outline: none;
-  border-color: var(--text);
-  box-shadow: 0 0 0 2px var(--neutral-bg);
+.msg-channel-select {
+  width: 150px;
+}
+
+.drawer-facts {
+  margin: 0;
+}
+
+.cmd-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.swatch-hex {
+  font: 500 11px var(--mono);
+  color: var(--text-soft);
+  margin: 1px 0;
 }
 
 /* Overlays: Drawer, Modal, Command Palette */

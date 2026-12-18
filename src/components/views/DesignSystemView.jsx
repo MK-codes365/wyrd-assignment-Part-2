@@ -3,14 +3,14 @@ import { Search } from "lucide-react";
 import { Alert, Button, Card, EmptyState, Input, StatusTag, TableRow, Tabs } from "../ds";
 
 const COLOR_SWATCHES = [
-  { token: "--bg-page", role: "App canvas" },
-  { token: "--bg-surface", role: "Cards & sheets" },
-  { token: "--bg-subtle", role: "Sidebar & tracks" },
-  { token: "--text", role: "Primary ink" },
-  { token: "--client", role: "Waiting on client" },
-  { token: "--us", role: "Waiting on us" },
-  { token: "--danger", role: "Overdue / critical" },
-  { token: "--success", role: "Approved / paid" },
+  { token: "--bg-page", role: "App canvas", light: "#f5f5f2", dark: "#0f0f0e" },
+  { token: "--bg-surface", role: "Cards & sheets", light: "#ffffff", dark: "#181816" },
+  { token: "--bg-subtle", role: "Sidebar & tracks", light: "#efefea", dark: "#141412" },
+  { token: "--text", role: "Primary ink", light: "#141413", dark: "#f3f2ee" },
+  { token: "--client", role: "Waiting on client", light: "#1b5e8f", dark: "#73b7ee" },
+  { token: "--us", role: "Waiting on us", light: "#a84f08", dark: "#f2a94d" },
+  { token: "--danger", role: "Overdue / critical", light: "#c62828", dark: "#f47166" },
+  { token: "--success", role: "Approved / paid", light: "#2b6b3e", dark: "#79c48d" },
 ];
 
 const TYPE_SCALE = [
@@ -19,11 +19,12 @@ const TYPE_SCALE = [
   { label: "Card title H3", sample: "Last thing the client said", style: { fontSize: 16, fontWeight: 800, letterSpacing: "-0.02em" }, spec: "16px / 800" },
   { label: "Body text", sample: "Brighten pouring shot & swap closing VO before Friday release.", style: { fontSize: 14, fontWeight: 500 }, spec: "14px / 500" },
   { label: "Meta / label", sample: "PRJ-101 · SUNRISE FOODS · DUE TODAY", style: { fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }, spec: "11px / 700" },
+  { label: "Mono ID / Amount", sample: "INV-2038 · ₹2,40,000", style: { fontFamily: "var(--mono)", fontSize: 12.5, fontWeight: 500 }, spec: "Mono 12.5px" },
 ];
 
 const SPACING = [4, 8, 12, 16, 20, 24, 32, 40, 48];
 
-export default function DesignSystemView() {
+export default function DesignSystemView({ theme = "light" }) {
   const [sampleInput, setSampleInput] = useState("");
   const [demoTab, setDemoTab] = useState("pill-1");
   const [underlineTab, setUnderlineTab] = useState("u-1");
@@ -41,6 +42,7 @@ export default function DesignSystemView() {
               <div className="swatch-chip" style={{ background: `var(${sw.token})` }} />
               <div className="swatch-info">
                 <div className="swatch-name">{sw.token}</div>
+                <div className="swatch-hex">{theme === "dark" ? sw.dark : sw.light}</div>
                 <div className="swatch-role">{sw.role}</div>
               </div>
             </div>

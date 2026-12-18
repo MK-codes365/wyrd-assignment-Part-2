@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, MessageSquarePlus, MessageSquareQuote, ShieldCheck } from "lucide-react";
 import { MODULES } from "../../data/studioData";
-import { Alert, Button, Card, EmptyState, StatusTag, TableRow, Tabs } from "../ds";
+import { Alert, Button, Card, EmptyState, Input, StatusTag, TableRow, Tabs } from "../ds";
 
 export default function ClientCallView({
   clientId,
@@ -106,8 +106,9 @@ export default function ClientCallView({
 
         {editingMsg && (
           <form className="msg-editor" onSubmit={handleSaveMessage}>
-            <textarea
-              className="ds-textarea"
+            <Input
+              as="textarea"
+              id="log-client-msg"
               rows={3}
               placeholder="Paste the client's latest email, Slack, WhatsApp, or call note..."
               value={draftMsg}
@@ -115,9 +116,10 @@ export default function ClientCallView({
               autoFocus
             />
             <div className="demo-wrap">
-              <select
-                className="ds-select"
-                style={{ width: "auto" }}
+              <Input
+                as="select"
+                id="log-client-channel"
+                className="msg-channel-select"
                 value={draftChannel}
                 onChange={(e) => setDraftChannel(e.target.value)}
                 aria-label="Channel"
@@ -126,7 +128,7 @@ export default function ClientCallView({
                 <option value="Email">Email</option>
                 <option value="Slack">Slack</option>
                 <option value="WhatsApp">WhatsApp</option>
-              </select>
+              </Input>
               <Button type="submit" variant="primary" size="sm" disabled={!draftMsg.trim()}>
                 Save as latest
               </Button>
@@ -155,7 +157,7 @@ export default function ClientCallView({
           </div>
         </dl>
 
-        <div style={{ marginTop: 16 }}>
+        <div className="call-progress-section">
           <div className="progress-row">
             <span>
               Call prep progress: {doneCount} of {clientItems.length} items cleared

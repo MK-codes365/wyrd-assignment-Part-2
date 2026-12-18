@@ -157,11 +157,11 @@ export default function HomeView({
         activeId={moduleFilter}
         onChange={setModuleFilter}
         tabs={[
-          { id: "all", label: "All apps", count: attentionItems.length },
+          { id: "all", label: "All apps", count: activeAttention.length },
           ...allowedModules.map((mod) => ({
             id: mod.id,
             label: mod.label,
-            count: attentionItems.filter((i) => i.module === mod.id).length,
+            count: activeAttention.filter((i) => i.module === mod.id).length,
           })),
         ]}
       />

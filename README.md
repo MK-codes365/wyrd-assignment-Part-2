@@ -27,7 +27,7 @@ Part 2 prototype uniting **Projects, Clients, Finance, Hiring, and Sales** insid
   - Splits pending actions side-by-side into **Waiting on us** and **Waiting on client** with check-off progress bar and a one-click **Copy client follow-up** recap.
   - Pulls the client's linked records from **Projects, Clients, Finance, Hiring, and Sales** on one page.
 - **Interactive workflow controls:**
-  - Clickable KPI cards to filter Home, check-off toggles with **Undo** toast notifications, slide-over item detail drawer (mark done, flip **Waiting on us ↔ Waiting on client**, add activity notes), **New item** quick-add modal, and a **`⌘K` / `Ctrl+K`** command palette.
+  - Clickable KPI cards to filter Home, check-off toggles with **Undo** toast notifications, slide-over item detail drawer (mark done, flip **Waiting on us ↔ Waiting on client**, add activity notes), **New item** quick-add modal, **`⌘K` / `Ctrl+K`** command palette, and hash routing (`#home`, `#clients/sunrise`, `#design-system`, etc.) so refreshes and shared links stay on the same view.
 
 ## Run locally
 

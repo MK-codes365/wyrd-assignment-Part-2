@@ -69,56 +69,44 @@ export default function QuickAddModal({ isOpen, role, defaultModule, onClose, on
             />
 
             <div className="modal-grid">
-              <div className="ds-field">
-                <label className="ds-field-label" htmlFor="new-item-mod">
-                  App
-                </label>
-                <select
-                  id="new-item-mod"
-                  className="ds-select"
-                  value={role.allowedModules.includes(moduleId) ? moduleId : allowedModules[0].id}
-                  onChange={(e) => setModuleId(e.target.value)}
-                >
-                  {allowedModules.map((mod) => (
-                    <option key={mod.id} value={mod.id}>
-                      {mod.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <Input
+                as="select"
+                id="new-item-mod"
+                label="App"
+                value={role.allowedModules.includes(moduleId) ? moduleId : allowedModules[0].id}
+                onChange={(e) => setModuleId(e.target.value)}
+              >
+                {allowedModules.map((mod) => (
+                  <option key={mod.id} value={mod.id}>
+                    {mod.label}
+                  </option>
+                ))}
+              </Input>
 
-              <div className="ds-field">
-                <label className="ds-field-label" htmlFor="new-item-client">
-                  Client
-                </label>
-                <select
-                  id="new-item-client"
-                  className="ds-select"
-                  value={clientId}
-                  onChange={(e) => setClientId(e.target.value)}
-                >
-                  {CLIENTS.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <Input
+                as="select"
+                id="new-item-client"
+                label="Client"
+                value={clientId}
+                onChange={(e) => setClientId(e.target.value)}
+              >
+                {CLIENTS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </Input>
 
-              <div className="ds-field">
-                <label className="ds-field-label" htmlFor="new-item-ball">
-                  Waiting on
-                </label>
-                <select
-                  id="new-item-ball"
-                  className="ds-select"
-                  value={ballInCourt}
-                  onChange={(e) => setBallInCourt(e.target.value)}
-                >
-                  <option value="waiting_us">Waiting on us</option>
-                  <option value="waiting_client">Waiting on client</option>
-                </select>
-              </div>
+              <Input
+                as="select"
+                id="new-item-ball"
+                label="Waiting on"
+                value={ballInCourt}
+                onChange={(e) => setBallInCourt(e.target.value)}
+              >
+                <option value="waiting_us">Waiting on us</option>
+                <option value="waiting_client">Waiting on client</option>
+              </Input>
 
               <Input
                 id="new-item-due"

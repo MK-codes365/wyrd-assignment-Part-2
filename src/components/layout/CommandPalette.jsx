@@ -99,7 +99,7 @@ export default function CommandPalette({
       <div className="overlay-backdrop" onClick={onClose} />
       <div className="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick command palette">
         <div className="cmd-input-row">
-          <Search size={17} style={{ color: "var(--text-muted)" }} />
+          <Search size={17} className="cmd-search-icon" />
           <input
             className="cmd-input"
             placeholder="Jump to an app, client call, or action..."

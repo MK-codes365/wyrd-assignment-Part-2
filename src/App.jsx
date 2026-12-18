@@ -20,15 +20,39 @@ const MODULE_PREFIX = {
   sales: "SLS",
 };
 
+const VALID_MODULES = new Set(["projects", "clients", "finance", "hiring", "sales"]);
+const VALID_CLIENT_IDS = new Set(CLIENTS.map((c) => c.id));
+
+function parseHash() {
+  const raw = window.location.hash.replace(/^#\/?/, "").trim();
+  if (!raw || raw === "home") return { view: "home", clientId: "sunrise" };
+  if (raw === "design-system") return { view: "design-system", clientId: "sunrise" };
+  if (raw.startsWith("clients/")) {
+    const id = raw.slice("clients/".length);
+    return {
+      view: "client-call",
+      clientId: VALID_CLIENT_IDS.has(id) ? id : "sunrise",
+    };
+  }
+  if (VALID_MODULES.has(raw)) return { view: raw, clientId: "sunrise" };
+  return { view: "home", clientId: "sunrise" };
+}
+
+function buildHash(view, clientId) {
+  if (view === "client-call") return `#clients/${clientId}`;
+  return `#${view}`;
+}
+
 function getInitialTheme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 export default function App() {
+  const initialRoute = useMemo(() => parseHash(), []);
   const [theme, setTheme] = useState(getInitialTheme);
   const [roleId, setRoleId] = useState("lead");
-  const [activeView, setActiveView] = useState("home");
-  const [activeClientId, setActiveClientId] = useState("sunrise");
+  const [activeView, setActiveView] = useState(initialRoute.view);
+  const [activeClientId, setActiveClientId] = useState(initialRoute.clientId);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
@@ -63,6 +87,20 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    function handleHashChange() {
+      const route = parseHash();
+      if (VALID_MODULES.has(route.view) && !role.allowedModules.includes(route.view)) {
+        setActiveView("home");
+        return;
+      }
+      setActiveView(route.view);
+      setActiveClientId(route.clientId);
+    }
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, [role.allowedModules]);
+
+  useEffect(() => {
     function handleKeyDown(e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -88,6 +126,7 @@ export default function App() {
       !nextRole.allowedModules.includes(activeView)
     ) {
       setActiveView("home");
+      window.location.hash = buildHash("home", activeClientId);
     }
     if (selectedItem && !nextRole.allowedModules.includes(selectedItem.module)) {
       setSelectedItemId(null);
@@ -98,6 +137,7 @@ export default function App() {
 
   function handleNavigate(viewId) {
     setActiveView(viewId);
+    window.location.hash = buildHash(viewId, activeClientId);
     setSidebarOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -106,8 +146,14 @@ export default function App() {
     setActiveClientId(clientId);
     setSelectedItemId(null);
     setActiveView("client-call");
+    window.location.hash = buildHash("client-call", clientId);
     setSidebarOpen(false);
     window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function handleSelectClientTab(clientId) {
+    setActiveClientId(clientId);
+    window.location.hash = buildHash("client-call", clientId);
   }
 
   function handleToggleDone(itemId) {
@@ -308,7 +354,7 @@ export default function App() {
             items={items}
             doneIds={doneIds}
             role={role}
-            onSelectClient={setActiveClientId}
+            onSelectClient={handleSelectClientTab}
             onSelectItem={setSelectedItemId}
             onToggleDone={handleToggleDone}
             onUpdateLastMessage={handleUpdateLastMessage}
@@ -316,7 +362,7 @@ export default function App() {
           />
         )}
 
-        {activeView === "design-system" && <DesignSystemView />}
+        {activeView === "design-system" && <DesignSystemView theme={theme} />}
 
         {activeMod && (
           <ModuleView

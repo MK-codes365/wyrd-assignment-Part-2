@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeftRight, CheckCircle2, PhoneCall, RotateCcw, Send, X } from "lucide-react";
 import { getClientById, getModuleMeta } from "../../data/studioData";
-import { Alert, Button, StatusTag } from "../ds";
+import { Alert, Button, Input, StatusTag } from "../ds";
 
 export default function ItemDrawer({
   item,
@@ -64,7 +64,7 @@ export default function ItemDrawer({
           {item.meta}
         </Alert>
 
-        <dl className="modal-grid" style={{ margin: 0 }}>
+        <dl className="modal-grid drawer-facts">
           <div className="fact-item">
             <dt>Client</dt>
             <dd>{client.name}</dd>
@@ -119,8 +119,9 @@ export default function ItemDrawer({
           )}
 
           <form className="demo-stack" onSubmit={handleNoteSubmit}>
-            <textarea
-              className="ds-textarea"
+            <Input
+              as="textarea"
+              id="drawer-note-input"
               rows={2}
               placeholder="Add a quick update or call note..."
               value={noteText}

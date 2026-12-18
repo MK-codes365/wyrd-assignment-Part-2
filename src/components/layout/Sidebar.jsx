@@ -4,6 +4,7 @@ import {
   Home,
   Palette,
   PanelLeftClose,
+  PhoneCall,
   Receipt,
   TrendingUp,
   UserPlus,
@@ -31,6 +32,7 @@ export default function Sidebar({
   onCloseMobile,
   onCollapseDesktop,
   onNavigate,
+  onOpenClientCall,
   onRoleChange,
 }) {
   const visibleModules = MODULES.filter((m) => role.allowedModules.includes(m.id));
@@ -90,15 +92,24 @@ export default function Sidebar({
             </span>
             <span className="nav-count">{totalAttention}</span>
           </button>
+          <button
+            type="button"
+            className={`nav-btn ${activeView === "client-call" ? "is-active" : ""}`}
+            onClick={() => onOpenClientCall()}
+          >
+            <span className="nav-main">
+              <PhoneCall size={15} />
+              <span>Before the client call</span>
+            </span>
+            <span className="nav-count">10m</span>
+          </button>
 
           <p className="nav-section-label">
             Apps ({visibleModules.length} of {MODULES.length})
           </p>
           {visibleModules.map((mod) => {
             const Icon = MODULE_ICONS[mod.id] || Briefcase;
-            const active =
-              activeView === mod.id ||
-              (mod.id === "clients" && activeView === "client-call");
+            const active = activeView === mod.id;
             return (
               <button
                 key={mod.id}

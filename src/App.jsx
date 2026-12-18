@@ -266,6 +266,7 @@ export default function App() {
         onCloseMobile={() => setSidebarOpen(false)}
         onCollapseDesktop={() => setSidebarCollapsed(true)}
         onNavigate={handleNavigate}
+        onOpenClientCall={() => handleOpenClientCall(activeClientId)}
         onRoleChange={handleRoleChange}
       />
 

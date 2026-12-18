@@ -316,6 +316,21 @@ h1 {
   gap: var(--sp-4);
 }
 
+/* Stack table rows cleanly inside narrow two-column split cards */
+.two-col .ds-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "main right"
+    "tags tags";
+  gap: var(--sp-2) var(--sp-3);
+  padding: 13px var(--sp-4);
+}
+
+.two-col .ds-row-main { grid-area: main; }
+.two-col .ds-row-right { grid-area: right; }
+.two-col .ds-row-tags { grid-area: tags; }
+.two-col .ds-row-app { display: none; }
+
 .controls-bar {
   display: flex;
   align-items: center;

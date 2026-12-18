@@ -21,6 +21,10 @@ export default function ClientCallView({
   const hiddenModuleLabels = MODULES.filter((m) => !role.allowedModules.includes(m.id)).map(
     (m) => m.label
   );
+  const hiddenListText =
+    hiddenModuleLabels.length > 2
+      ? `${hiddenModuleLabels.slice(0, -1).join(", ")}, and ${hiddenModuleLabels[hiddenModuleLabels.length - 1]}`
+      : hiddenModuleLabels.join(" and ");
 
   return (
     <div className="stack">
@@ -88,8 +92,7 @@ export default function ClientCallView({
               <TableRow
                 key={item.id}
                 title={item.title}
-                meta={`${item.id} · ${item.owner}`}
-                appLabel={item.module}
+                meta={`${item.id} · ${item.module.toUpperCase()} · ${item.owner}`}
                 status={item.isOverdue ? "overdue" : undefined}
                 rightValue={item.value}
                 rightMeta={item.dueLabel}
@@ -117,8 +120,7 @@ export default function ClientCallView({
               <TableRow
                 key={item.id}
                 title={item.title}
-                meta={`${item.id} · ${item.owner}`}
-                appLabel={item.module}
+                meta={`${item.id} · ${item.module.toUpperCase()} · ${item.owner}`}
                 status={item.isOverdue ? "overdue" : undefined}
                 rightValue={item.value}
                 rightMeta={item.dueLabel}
@@ -133,7 +135,7 @@ export default function ClientCallView({
         <Alert variant="warning" title="Role-scoped client view">
           <span className="inline-icon-text">
             <ShieldCheck size={14} />
-            {hiddenModuleLabels.join(", ")} details are hidden in the{" "}
+            {hiddenListText} details are hidden in the{" "}
             <strong>Editor</strong> workspace. Switch to <strong>Producer</strong> in the sidebar to
             inspect the full 5-app brief.
           </span>

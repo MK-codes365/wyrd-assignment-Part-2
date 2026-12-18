@@ -234,17 +234,29 @@
 
 .ds-card-client {
   border-color: var(--client-border);
-  box-shadow: inset 3px 0 0 var(--client), var(--shadow-xs);
+}
+
+.ds-card-client .ds-card-head {
+  background: var(--client-bg);
+  border-bottom-color: var(--client-border);
 }
 
 .ds-card-us {
   border-color: var(--us-border);
-  box-shadow: inset 3px 0 0 var(--us), var(--shadow-xs);
+}
+
+.ds-card-us .ds-card-head {
+  background: var(--us-bg);
+  border-bottom-color: var(--us-border);
 }
 
 .ds-card-danger {
   border-color: var(--danger-border);
-  box-shadow: inset 3px 0 0 var(--danger), var(--shadow-xs);
+}
+
+.ds-card-danger .ds-card-head {
+  background: var(--danger-bg);
+  border-bottom-color: var(--danger-border);
 }
 
 .ds-card-head {

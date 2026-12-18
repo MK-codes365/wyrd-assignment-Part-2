@@ -43,6 +43,8 @@
 .ds-btn-primary:hover:not(:disabled) {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
 }
 
 .ds-btn-secondary {
@@ -54,7 +56,9 @@
 
 .ds-btn-secondary:hover:not(:disabled) {
   background: var(--bg-hover);
-  border-color: var(--text);
+  border-color: var(--success);
+  color: var(--success);
+  transform: translateY(-1px);
 }
 
 .ds-btn-ghost {
@@ -64,7 +68,7 @@
 
 .ds-btn-ghost:hover:not(:disabled) {
   background: var(--bg-hover);
-  color: var(--text);
+  color: var(--success);
 }
 
 .ds-btn-danger {
@@ -75,6 +79,7 @@
 
 .ds-btn-danger:hover:not(:disabled) {
   border-color: var(--danger);
+  transform: translateY(-1px);
 }
 
 /* 2. Input */
@@ -145,8 +150,8 @@ select.ds-input {
 
 .ds-input:focus {
   outline: none;
-  border-color: var(--text);
-  box-shadow: 0 0 0 2px var(--neutral-bg);
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px var(--success-bg);
 }
 
 .ds-input.is-error {
@@ -297,12 +302,12 @@ select.ds-input {
 .ds-card-interactive:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--border-strong);
+  border-color: var(--success-border);
 }
 
 .ds-card-interactive.is-active {
-  border-color: var(--text);
-  box-shadow: 0 0 0 1px var(--text), var(--shadow-md);
+  border-color: var(--success);
+  box-shadow: 0 0 0 1px var(--success), var(--shadow-md);
   transform: translateY(-1px);
 }
 
@@ -362,6 +367,7 @@ select.ds-input {
 
 .ds-row.is-clickable:hover {
   background: var(--bg-hover);
+  box-shadow: inset 3px 0 var(--success);
 }
 
 .ds-row.is-clickable:hover .ds-row-chevron {
@@ -533,9 +539,9 @@ select.ds-input {
 }
 
 .ds-tabs-pill .ds-tab.is-active {
-  background: var(--bg-surface);
-  color: var(--text);
-  box-shadow: var(--shadow-xs);
+  background: var(--success);
+  color: var(--text-inverse);
+  box-shadow: 0 2px 6px var(--success-bg);
 }
 
 .ds-tabs-underline .ds-tab {
@@ -549,8 +555,8 @@ select.ds-input {
 }
 
 .ds-tabs-underline .ds-tab.is-active {
-  color: var(--text);
-  border-bottom-color: var(--text);
+  color: var(--success);
+  border-bottom-color: var(--success);
 }
 
 .ds-tab-count {
@@ -578,8 +584,8 @@ select.ds-input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-subtle);
-  color: var(--text-muted);
+  background: var(--us-bg);
+  color: var(--us);
   margin-bottom: var(--sp-1);
 }
 

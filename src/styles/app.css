@@ -4,11 +4,13 @@
 
 body {
   margin: 0;
-  background: var(--bg-page);
+  background:
+    radial-gradient(ellipse at 92% 4%, rgba(208, 226, 141, 0.12), transparent 34rem),
+    var(--bg-page);
   color: var(--text);
   font: 14px/1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 button,
@@ -37,7 +39,7 @@ select {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  transition: opacity 160ms ease;
+  transition: opacity 160ms ease, width 200ms var(--ease);
 }
 
 .sidebar.is-collapsed {
@@ -73,7 +75,14 @@ select {
   width: 11px;
   height: 11px;
   border-radius: 3px;
-  background: var(--text);
+  background: var(--us);
+  box-shadow: 0 0 0 4px var(--us-bg);
+  transition: transform 180ms var(--ease), background-color 180ms ease;
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(45deg) scale(1.12);
+  background: var(--success);
 }
 
 .sidebar-nav {
@@ -110,20 +119,29 @@ select {
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
 }
 
 .nav-btn:hover {
-  background: var(--bg-surface);
-  color: var(--text);
+  background: var(--bg-hover);
+  color: var(--accent);
+  transform: translateX(3px);
 }
 
 .nav-btn.is-active {
-  background: var(--bg-surface);
-  border-color: var(--border);
-  color: var(--text);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
   font-weight: 700;
   box-shadow: var(--shadow-xs);
+}
+
+.nav-btn svg {
+  transition: transform 160ms var(--ease);
+}
+
+.nav-btn:hover svg {
+  transform: scale(1.1);
 }
 
 .nav-main {
@@ -172,17 +190,18 @@ select {
   color: var(--text-soft);
   text-align: left;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease);
 }
 
 .role-btn:hover {
   background: var(--bg-surface);
+  transform: translateY(-1px);
 }
 
 .role-btn.is-active {
-  background: var(--bg-surface);
-  border-color: var(--text);
-  color: var(--text);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success);
   box-shadow: var(--shadow-xs);
 }
 
@@ -194,8 +213,8 @@ select {
   align-items: center;
   justify-content: center;
   font: 700 10.5px var(--mono);
-  background: var(--neutral-bg);
-  color: var(--text);
+  background: var(--us-bg);
+  color: var(--us);
   flex-shrink: 0;
 }
 
@@ -237,7 +256,17 @@ select {
   margin-bottom: var(--sp-6);
   border-bottom: 1.5px solid var(--border);
   flex-wrap: wrap;
+  animation: riseIn 360ms var(--ease) both;
 }
+
+.stack > * {
+  animation: riseIn 360ms var(--ease) both;
+}
+
+.stack > :nth-child(2) { animation-delay: 45ms; }
+.stack > :nth-child(3) { animation-delay: 90ms; }
+.stack > :nth-child(4) { animation-delay: 135ms; }
+.stack > :nth-child(5) { animation-delay: 180ms; }
 
 .eyebrow-row {
   display: flex;
@@ -348,7 +377,7 @@ h1 {
 .progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--success);
+  background: linear-gradient(90deg, var(--success), var(--us));
   transition: width 260ms var(--ease);
 }
 
@@ -775,6 +804,12 @@ h1 {
   border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--bg-surface);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+
+.swatch:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
 }
 
 .swatch-chip {
@@ -827,7 +862,7 @@ h1 {
 .space-bar {
   height: 12px;
   border-radius: 3px;
-  background: var(--text);
+  background: linear-gradient(90deg, var(--success), var(--us));
 }
 
 .demo-wrap {
@@ -850,6 +885,22 @@ h1 {
 
 .desktop-only {
   display: inline-flex;
+}
+
+:focus-visible {
+  outline: 2px solid var(--success);
+  outline-offset: 3px;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 1020px) {

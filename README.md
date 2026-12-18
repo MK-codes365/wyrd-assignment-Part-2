@@ -37,7 +37,7 @@ Part 2 prototype uniting **Projects, Clients, Finance, Hiring, and Sales** insid
     8. `Alert`
 - **Home ("What needs my attention today?"):**
   - Pulls today's action items across all apps the active role can access.
-  - Makes **Waiting on us** (amber) vs. **Waiting on client** (steel blue) obvious via KPI cards, tabs, and consistent row tags.
+  - Uses a warm yellow and leafy green visual theme, with **Waiting on us** (gold) vs. **Waiting on client** (green) made clear via KPI cards, tabs, and consistent row tags.
   - Pins the upcoming **Call in 10 min · Sunrise Foods** alert with the client's last message at the top.
 - **Before the client call (`Clients` → call brief, or "Call in 10 min"):**
   - Displays **the last thing the client said above the fold without scrolling** (sender, channel, timestamp, full quote) with an inline **Log reply** form to update it live.

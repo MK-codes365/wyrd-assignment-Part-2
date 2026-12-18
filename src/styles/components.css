@@ -241,6 +241,7 @@ select.ds-input {
   box-shadow: var(--shadow-xs);
   overflow: hidden;
   min-width: 0;
+  contain: layout style;
 }
 
 .ds-card-subtle {
@@ -346,6 +347,8 @@ select.ds-input {
   background: transparent;
   text-align: left;
   color: inherit;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 66px;
   transition: background-color 140ms var(--ease);
 }
 

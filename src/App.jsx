@@ -252,7 +252,10 @@ export default function App() {
     subtitle = activeMod.description;
   }
 
-  const activeItemsForCounts = items.filter((i) => !doneIds.has(i.id));
+  const activeItemsForCounts = useMemo(
+    () => items.filter((i) => !doneIds.has(i.id)),
+    [items, doneIds]
+  );
 
   return (
     <div className="app-shell">

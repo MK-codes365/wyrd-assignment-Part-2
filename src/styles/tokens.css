@@ -10,8 +10,8 @@
 
   --text: #141413;
   --text-soft: #44433e;
-  --text-muted: #68665e;
-  --text-faint: #8e8b81;
+  --text-muted: #5e5c55;
+  --text-faint: #6c6a62;
   --text-inverse: #f7f7f4;
 
   /* Brand & semantic accents */
@@ -75,8 +75,8 @@ html[data-theme="dark"] {
 
   --text: #f3f2ee;
   --text-soft: #c7c5bc;
-  --text-muted: #939188;
-  --text-faint: #6c6a62;
+  --text-muted: #9e9c93;
+  --text-faint: #8a8880;
   --text-inverse: #141413;
 
   --accent: #f3f2ee;

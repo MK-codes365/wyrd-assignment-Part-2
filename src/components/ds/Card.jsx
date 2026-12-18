@@ -17,7 +17,7 @@ export default function Card({
       {hasHead && (
         <header className="ds-card-head">
           <div>
-            {title && <h3 className="ds-card-title">{title}</h3>}
+            {title && <h2 className="ds-card-title">{title}</h2>}
             {subtitle && <p className="ds-card-subtitle">{subtitle}</p>}
           </div>
           {action && <div>{action}</div>}

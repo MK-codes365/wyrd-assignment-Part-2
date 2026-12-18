@@ -35,8 +35,9 @@ select {
   top: 0;
   height: 100vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
-  transition: width 200ms var(--ease), padding 200ms var(--ease), opacity 160ms ease;
+  transition: opacity 160ms ease;
 }
 
 .sidebar.is-collapsed {
@@ -389,7 +390,6 @@ h1 {
   position: fixed;
   inset: 0;
   background: rgba(12, 12, 11, 0.5);
-  backdrop-filter: blur(2px);
   z-index: 60;
   animation: fadeIn 140ms ease;
 }
@@ -406,6 +406,7 @@ h1 {
   z-index: 70;
   padding: var(--sp-6);
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: var(--sp-5);
@@ -560,6 +561,7 @@ h1 {
 .cmd-list {
   max-height: 320px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--sp-2);
 }
 

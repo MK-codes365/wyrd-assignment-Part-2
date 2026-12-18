@@ -1,30 +1,42 @@
 import { useState } from "react";
 import { PhoneCall, RotateCcw, Search } from "lucide-react";
-import { CLIENTS, MODULES, getClientById } from "../../data/studioData";
+import { MODULES } from "../../data/studioData";
 import { Alert, Button, Card, EmptyState, Input, TableRow, Tabs } from "../ds";
 
-export default function HomeView({ items, role, onOpenClientCall }) {
+export default function HomeView({
+  items,
+  clients,
+  doneIds,
+  role,
+  onOpenClientCall,
+  onSelectItem,
+  onToggleDone,
+}) {
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [moduleFilter, setModuleFilter] = useState("all");
+  const [overdueOnly, setOverdueOnly] = useState(false);
   const [search, setSearch] = useState("");
 
   const allowedItems = items.filter((item) => role.allowedModules.includes(item.module));
   const attentionItems = allowedItems.filter((item) => item.attentionToday);
 
-  const waitingUsCount = attentionItems.filter((i) => i.ballInCourt === "waiting_us").length;
-  const waitingClientCount = attentionItems.filter((i) => i.ballInCourt === "waiting_client").length;
-  const overdueCount = attentionItems.filter((i) => i.isOverdue).length;
+  const activeAttention = attentionItems.filter((i) => !doneIds.has(i.id));
+  const waitingUsCount = activeAttention.filter((i) => i.ballInCourt === "waiting_us").length;
+  const waitingClientCount = activeAttention.filter((i) => i.ballInCourt === "waiting_client").length;
+  const overdueCount = activeAttention.filter((i) => i.isOverdue).length;
 
-  const upcomingClient = CLIENTS.find((c) => c.isUpcomingSoon) || CLIENTS[0];
+  const upcomingClient = clients.find((c) => c.isUpcomingSoon) || clients[0];
   const allowedModules = MODULES.filter((m) => role.allowedModules.includes(m.id));
+  const clientMap = new Map(clients.map((c) => [c.id, c]));
 
   const query = search.trim().toLowerCase();
   const visibleItems = attentionItems.filter((item) => {
+    if (overdueOnly && (!item.isOverdue || doneIds.has(item.id))) return false;
     if (ownerFilter !== "all" && item.ballInCourt !== ownerFilter) return false;
     if (moduleFilter !== "all" && item.module !== moduleFilter) return false;
     if (query) {
-      const client = getClientById(item.clientId);
-      const text = `${item.id} ${item.title} ${item.meta} ${item.owner} ${client.name}`.toLowerCase();
+      const client = clientMap.get(item.clientId);
+      const text = `${item.id} ${item.title} ${item.meta} ${item.owner} ${client?.name || ""}`.toLowerCase();
       if (!text.includes(query)) return false;
     }
     return true;
@@ -33,7 +45,18 @@ export default function HomeView({ items, role, onOpenClientCall }) {
   function resetFilters() {
     setOwnerFilter("all");
     setModuleFilter("all");
+    setOverdueOnly(false);
     setSearch("");
+  }
+
+  function handleKpiClick(kind) {
+    if (kind === "overdue") {
+      setOverdueOnly((prev) => !prev);
+      setOwnerFilter("all");
+    } else {
+      setOverdueOnly(false);
+      setOwnerFilter((prev) => (prev === kind ? "all" : kind));
+    }
   }
 
   return (
@@ -61,27 +84,56 @@ export default function HomeView({ items, role, onOpenClientCall }) {
       )}
 
       <div className="kpi-grid">
-        <Card title="Waiting on us" variant="us">
+        <Card
+          title="Waiting on us"
+          variant="us"
+          isActive={ownerFilter === "waiting_us" && !overdueOnly}
+          onClick={() => handleKpiClick("waiting_us")}
+        >
           <div className="kpi-num is-us">{waitingUsCount}</div>
           <p className="kpi-desc">Action needed from our studio today</p>
+          <span className="kpi-hint">
+            {ownerFilter === "waiting_us" ? "Filtering · click to clear" : "Click to filter →"}
+          </span>
         </Card>
-        <Card title="Waiting on client" variant="client">
+
+        <Card
+          title="Waiting on client"
+          variant="client"
+          isActive={ownerFilter === "waiting_client" && !overdueOnly}
+          onClick={() => handleKpiClick("waiting_client")}
+        >
           <div className="kpi-num is-client">{waitingClientCount}</div>
           <p className="kpi-desc">Pending approvals, specs, or payment</p>
+          <span className="kpi-hint">
+            {ownerFilter === "waiting_client" ? "Filtering · click to clear" : "Click to filter →"}
+          </span>
         </Card>
-        <Card title="Overdue" variant="danger">
+
+        <Card
+          title="Overdue"
+          variant="danger"
+          isActive={overdueOnly}
+          onClick={() => handleKpiClick("overdue")}
+        >
           <div className="kpi-num is-danger">{overdueCount}</div>
           <p className="kpi-desc">Past deadline — address first</p>
+          <span className="kpi-hint">
+            {overdueOnly ? "Filtering · click to clear" : "Click to filter →"}
+          </span>
         </Card>
       </div>
 
       <div className="controls-bar">
         <Tabs
           ariaLabel="Filter by who needs to act"
-          activeId={ownerFilter}
-          onChange={setOwnerFilter}
+          activeId={overdueOnly ? "all" : ownerFilter}
+          onChange={(id) => {
+            setOverdueOnly(false);
+            setOwnerFilter(id);
+          }}
           tabs={[
-            { id: "all", label: "All attention", count: attentionItems.length },
+            { id: "all", label: "All attention", count: activeAttention.length },
             { id: "waiting_us", label: "Waiting on us", count: waitingUsCount },
             { id: "waiting_client", label: "Waiting on client", count: waitingClientCount },
           ]}
@@ -116,7 +168,7 @@ export default function HomeView({ items, role, onOpenClientCall }) {
 
       <Card
         title="Needs attention today"
-        subtitle="Click any row to open that client's call brief"
+        subtitle="Check items off as you handle them, or click any row for details and notes"
         flush
       >
         {visibleItems.length === 0 ? (
@@ -132,19 +184,23 @@ export default function HomeView({ items, role, onOpenClientCall }) {
           />
         ) : (
           visibleItems.map((item) => {
-            const client = getClientById(item.clientId);
+            const client = clientMap.get(item.clientId);
+            const isDone = doneIds.has(item.id);
             return (
               <TableRow
                 key={item.id}
                 title={item.title}
-                meta={`${item.id} · ${client.name} · ${item.owner}`}
+                meta={`${item.id} · ${client?.name || ""} · ${item.owner}`}
                 appLabel={item.module}
-                ballInCourt={item.ballInCourt}
-                status={item.isOverdue ? "overdue" : undefined}
+                ballInCourt={isDone ? undefined : item.ballInCourt}
+                status={isDone ? "approved" : item.isOverdue ? "overdue" : undefined}
+                statusLabel={isDone ? "Done" : undefined}
                 rightValue={item.value}
-                rightMeta={item.dueLabel}
-                isOverdue={item.isOverdue}
-                onClick={() => onOpenClientCall(item.clientId)}
+                rightMeta={isDone ? "Completed" : item.dueLabel}
+                isOverdue={!isDone && item.isOverdue}
+                checked={isDone}
+                onToggleCheck={() => onToggleDone(item.id)}
+                onClick={() => onSelectItem(item.id)}
               />
             );
           })

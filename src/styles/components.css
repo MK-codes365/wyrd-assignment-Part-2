@@ -181,6 +181,11 @@
   letter-spacing: 0.03em;
   white-space: nowrap;
   border: 1px solid transparent;
+  transition: transform 130ms ease, filter 130ms ease;
+}
+
+.ds-btn-hover-tag:hover .ds-tag {
+  filter: brightness(0.96);
 }
 
 .ds-tag-waiting_client {
@@ -269,6 +274,27 @@
   flex-wrap: wrap;
 }
 
+.ds-card-interactive {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  transition: transform 170ms var(--ease), box-shadow 170ms var(--ease), border-color 170ms var(--ease);
+}
+
+.ds-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.ds-card-interactive.is-active {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1px var(--text), var(--shadow-md);
+  transform: translateY(-1px);
+}
+
 .ds-card-title {
   margin: 0;
   font-size: 16px;
@@ -301,7 +327,7 @@
 .ds-row {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) auto auto minmax(100px, auto);
+  grid-template-columns: minmax(0, 1.8fr) auto auto minmax(116px, auto);
   align-items: center;
   gap: var(--sp-3) var(--sp-4);
   padding: 13px var(--sp-5);
@@ -323,6 +349,65 @@
 
 .ds-row.is-clickable:hover {
   background: var(--bg-hover);
+}
+
+.ds-row.is-clickable:hover .ds-row-chevron {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+.ds-row.is-done .ds-row-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.ds-row-right-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ds-row-chevron {
+  color: var(--text-muted);
+  opacity: 0.35;
+  transition: opacity 140ms var(--ease), transform 140ms var(--ease);
+  flex-shrink: 0;
+}
+
+.ds-row-check {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.ds-row-check:hover {
+  border-color: var(--success);
+  color: var(--success);
+  background: var(--success-bg);
+  transform: scale(1.06);
+}
+
+.ds-row-check.is-checked {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--text-inverse);
+}
+
+.ds-row-lead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
 .ds-row-main {

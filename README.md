@@ -23,9 +23,11 @@ Part 2 prototype uniting **Projects, Clients, Finance, Hiring, and Sales** insid
   - Makes **Waiting on us** (amber) vs. **Waiting on client** (steel blue) obvious via KPI cards, tabs, and consistent row tags.
   - Pins the upcoming **Call in 10 min · Sunrise Foods** alert with the client's last message at the top.
 - **Before the client call (`Clients` → call brief, or "Call in 10 min"):**
-  - Displays **the last thing the client said above the fold without scrolling** (sender, channel, timestamp, full quote).
-  - Splits pending actions side-by-side into **Waiting on us** and **Waiting on client**.
+  - Displays **the last thing the client said above the fold without scrolling** (sender, channel, timestamp, full quote) with an inline **Log reply** form to update it live.
+  - Splits pending actions side-by-side into **Waiting on us** and **Waiting on client** with check-off progress bar and a one-click **Copy client follow-up** recap.
   - Pulls the client's linked records from **Projects, Clients, Finance, Hiring, and Sales** on one page.
+- **Interactive workflow controls:**
+  - Clickable KPI cards to filter Home, check-off toggles with **Undo** toast notifications, slide-over item detail drawer (mark done, flip **Waiting on us ↔ Waiting on client**, add activity notes), **New item** quick-add modal, and a **`⌘K` / `Ctrl+K`** command palette.
 
 ## Run locally
 

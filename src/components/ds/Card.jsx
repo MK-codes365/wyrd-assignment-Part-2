@@ -5,14 +5,15 @@ export default function Card({
   footer,
   variant = "default",
   flush = false,
+  isActive = false,
+  onClick,
   className = "",
   children,
 }) {
   const variantClass = variant === "default" ? "" : `ds-card-${variant}`;
   const hasHead = title || subtitle || action;
-
-  return (
-    <section className={`ds-card ${variantClass} ${className}`.trim()}>
+  const inner = (
+    <>
       {hasHead && (
         <header className="ds-card-head">
           <div>
@@ -24,6 +25,25 @@ export default function Card({
       )}
       <div className={`ds-card-body ${flush ? "is-flush" : ""}`}>{children}</div>
       {footer && <footer className="ds-card-foot">{footer}</footer>}
+    </>
+  );
+
+  if (onClick) {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        aria-pressed={isActive}
+        className={`ds-card ${variantClass} ds-card-interactive ${isActive ? "is-active" : ""} ${className}`.trim()}
+      >
+        {inner}
+      </button>
+    );
+  }
+
+  return (
+    <section className={`ds-card ${variantClass} ${className}`.trim()}>
+      {inner}
     </section>
   );
 }

@@ -1,21 +1,31 @@
 import { useState } from "react";
-import { PhoneCall, RotateCcw, Search } from "lucide-react";
-import { CLIENTS, getClientById, getModuleMeta } from "../../data/studioData";
+import { PhoneCall, Plus, RotateCcw, Search } from "lucide-react";
+import { getModuleMeta } from "../../data/studioData";
 import { Button, Card, EmptyState, Input, StatusTag, TableRow, Tabs } from "../ds";
 
-export default function ModuleView({ moduleId, items, onOpenClientCall }) {
+export default function ModuleView({
+  moduleId,
+  clients,
+  items,
+  doneIds,
+  onOpenClientCall,
+  onSelectItem,
+  onToggleDone,
+  onOpenNewItem,
+}) {
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [search, setSearch] = useState("");
 
   const meta = getModuleMeta(moduleId);
   const modItems = items.filter((item) => item.module === moduleId);
+  const clientMap = new Map(clients.map((c) => [c.id, c]));
   const query = search.trim().toLowerCase();
 
   const filtered = modItems.filter((item) => {
     if (ownerFilter !== "all" && item.ballInCourt !== ownerFilter) return false;
     if (query) {
-      const client = getClientById(item.clientId);
-      const text = `${item.id} ${item.title} ${item.meta} ${item.owner} ${client.name}`.toLowerCase();
+      const client = clientMap.get(item.clientId);
+      const text = `${item.id} ${item.title} ${item.meta} ${item.owner} ${client?.name || ""}`.toLowerCase();
       if (!text.includes(query)) return false;
     }
     return true;
@@ -29,8 +39,10 @@ export default function ModuleView({ moduleId, items, onOpenClientCall }) {
           subtitle="Open any client to view their last message and full brief before a call"
           flush
         >
-          {CLIENTS.map((client) => {
-            const cItems = items.filter((i) => i.clientId === client.id && i.attentionToday);
+          {clients.map((client) => {
+            const cItems = items.filter(
+              (i) => i.clientId === client.id && i.attentionToday && !doneIds.has(i.id)
+            );
             const waitingUs = cItems.filter((i) => i.ballInCourt === "waiting_us").length;
             const waitingClient = cItems.filter((i) => i.ballInCourt === "waiting_client").length;
 
@@ -52,21 +64,31 @@ export default function ModuleView({ moduleId, items, onOpenClientCall }) {
         <Card
           title="Open client follow-ups"
           subtitle="Communication items tracked under Clients"
+          action={
+            <Button variant="secondary" size="sm" onClick={() => onOpenNewItem("clients")}>
+              <Plus size={13} />
+              <span>Add follow-up</span>
+            </Button>
+          }
           flush
         >
           {modItems.map((item) => {
-            const client = getClientById(item.clientId);
+            const client = clientMap.get(item.clientId);
+            const isDone = doneIds.has(item.id);
             return (
               <TableRow
                 key={item.id}
                 title={item.title}
-                meta={`${item.id} · ${client.name} · ${item.meta}`}
-                ballInCourt={item.ballInCourt}
-                status={item.status}
+                meta={`${item.id} · ${client?.name || ""} · ${item.meta}`}
+                ballInCourt={isDone ? undefined : item.ballInCourt}
+                status={isDone ? "approved" : item.status}
+                statusLabel={isDone ? "Done" : undefined}
                 rightValue={item.value}
-                rightMeta={item.dueLabel}
-                isOverdue={item.isOverdue}
-                onClick={() => onOpenClientCall(item.clientId)}
+                rightMeta={isDone ? "Cleared" : item.dueLabel}
+                isOverdue={!isDone && item.isOverdue}
+                checked={isDone}
+                onToggleCheck={() => onToggleDone(item.id)}
+                onClick={() => onSelectItem(item.id)}
               />
             );
           })}
@@ -87,12 +109,12 @@ export default function ModuleView({ moduleId, items, onOpenClientCall }) {
             {
               id: "waiting_us",
               label: "Waiting on us",
-              count: modItems.filter((i) => i.ballInCourt === "waiting_us").length,
+              count: modItems.filter((i) => i.ballInCourt === "waiting_us" && !doneIds.has(i.id)).length,
             },
             {
               id: "waiting_client",
               label: "Waiting on client",
-              count: modItems.filter((i) => i.ballInCourt === "waiting_client").length,
+              count: modItems.filter((i) => i.ballInCourt === "waiting_client" && !doneIds.has(i.id)).length,
             },
           ]}
         />
@@ -113,10 +135,13 @@ export default function ModuleView({ moduleId, items, onOpenClientCall }) {
         title={`${meta?.label} queue`}
         subtitle={meta?.description}
         action={
-          <StatusTag
-            status="open"
-            label={`${filtered.length} of ${modItems.length}`}
-          />
+          <div className="demo-wrap">
+            <StatusTag status="open" label={`${filtered.length} of ${modItems.length}`} />
+            <Button variant="primary" size="sm" onClick={() => onOpenNewItem(moduleId)}>
+              <Plus size={13} />
+              <span>Add item</span>
+            </Button>
+          </div>
         }
         flush
       >
@@ -140,18 +165,22 @@ export default function ModuleView({ moduleId, items, onOpenClientCall }) {
           />
         ) : (
           filtered.map((item) => {
-            const client = getClientById(item.clientId);
+            const client = clientMap.get(item.clientId);
+            const isDone = doneIds.has(item.id);
             return (
               <TableRow
                 key={item.id}
                 title={item.title}
-                meta={`${item.id} · ${client.name} · ${item.meta}`}
-                ballInCourt={item.ballInCourt}
-                status={item.status}
+                meta={`${item.id} · ${client?.name || ""} · ${item.meta}`}
+                ballInCourt={isDone ? undefined : item.ballInCourt}
+                status={isDone ? "approved" : item.status}
+                statusLabel={isDone ? "Done" : undefined}
                 rightValue={item.value}
-                rightMeta={item.dueLabel}
-                isOverdue={item.isOverdue}
-                onClick={() => onOpenClientCall(item.clientId)}
+                rightMeta={isDone ? "Cleared" : item.dueLabel}
+                isOverdue={!isDone && item.isOverdue}
+                checked={isDone}
+                onToggleCheck={() => onToggleDone(item.id)}
+                onClick={() => onSelectItem(item.id)}
               />
             );
           })
@@ -159,9 +188,9 @@ export default function ModuleView({ moduleId, items, onOpenClientCall }) {
       </Card>
 
       <div>
-        <Button variant="ghost" size="sm" onClick={() => onOpenClientCall(CLIENTS[0].id)}>
+        <Button variant="ghost" size="sm" onClick={() => onOpenClientCall(clients[0].id)}>
           <PhoneCall size={14} />
-          <span>Jump to upcoming call brief ({CLIENTS[0].name})</span>
+          <span>Jump to upcoming call brief ({clients[0].name})</span>
         </Button>
       </div>
     </div>

@@ -27,6 +27,7 @@ export default function DesignSystemView() {
   const [sampleInput, setSampleInput] = useState("");
   const [demoTab, setDemoTab] = useState("pill-1");
   const [underlineTab, setUnderlineTab] = useState("u-1");
+  const [demoChecked, setDemoChecked] = useState(false);
 
   return (
     <div className="stack">
@@ -141,16 +142,20 @@ export default function DesignSystemView() {
         </Card>
       </div>
 
-      <Card title="5. Table Row" subtitle="Consistent row pattern reused across Home, Clients, and all 5 modules" flush>
+      <Card title="5. Table Row" subtitle="Consistent row pattern with check toggle and hover chevron" flush>
         <TableRow
           title="Brighten pouring shot & swap closing VO (Cut v3)"
           meta="PRJ-101 · Sunrise Foods · Pranav Shah"
           appLabel="projects"
-          ballInCourt="waiting_us"
-          status="overdue"
+          ballInCourt={demoChecked ? undefined : "waiting_us"}
+          status={demoChecked ? "approved" : "overdue"}
+          statusLabel={demoChecked ? "Done" : undefined}
           rightValue="Hero film"
-          rightMeta="Due today"
-          isOverdue
+          rightMeta={demoChecked ? "Cleared" : "Due today"}
+          isOverdue={!demoChecked}
+          checked={demoChecked}
+          onToggleCheck={() => setDemoChecked((prev) => !prev)}
+          onClick={() => setDemoChecked((prev) => !prev)}
         />
         <TableRow
           title="Invoice INV-2038 — Sunrise Chai October shoot"

@@ -1,6 +1,23 @@
 # Wyrd One — Five apps, one home
 
-Part 2 prototype uniting **Projects, Clients, Finance, Hiring, and Sales** inside one workspace with a shared design system. Built with **React**, **Vite**, and **lucide-react**.
+![React](https://img.shields.io/badge/React-19-141413?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-6-141413?style=flat-square&logo=vite&logoColor=646CFF)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-141413?style=flat-square&logo=javascript&logoColor=F7DF1E)
+![HTML5](https://img.shields.io/badge/HTML5-141413?style=flat-square&logo=html5&logoColor=E34F26)
+![CSS](https://img.shields.io/badge/CSS-Custom%20Properties-141413?style=flat-square&logo=css&logoColor=663399)
+![Lucide](https://img.shields.io/badge/Lucide%20React-Icons-141413?style=flat-square&logo=lucide&logoColor=ffffff)
+![Google Fonts](https://img.shields.io/badge/Fonts-Plus%20Jakarta%20Sans%20%2B%20JetBrains%20Mono-141413?style=flat-square&logo=googlefonts&logoColor=ffffff)
+
+Part 2 prototype uniting **Projects, Clients, Finance, Hiring, and Sales** inside one workspace with a shared design system.
+
+## Tech stack
+
+- **React 19** — modular UI components and client-side state
+- **Vite 6** — dev server and production build (`dist/`)
+- **JavaScript (ES Modules)** — data logic, filtering, and hash routing
+- **HTML5 & CSS** — semantic markup, custom-property design tokens, Light & Dark themes
+- **Lucide React** — consistent line icons
+- **Google Fonts** — `Plus Jakarta Sans` (`Arial` fallback) and `JetBrains Mono`
 
 ## What is included
 
